@@ -85,5 +85,8 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+1. We use RwLock <> because it allows multiple threads to read at the same time, which is useful since reading notifications happens more often than writing. If we used Mutex<>, even reads would block each other, so everything becomes slower and less efficient 
+
+2. Rust doesn’t allow direct mutation of static variables like Java because it prioritizes safety, especially with concurrency. Allowing mutable globals freely could cause data unexpected conflicts between threads. That’s why Rust forces us to use things like lazy_static so any shared data is handled in a controlled and safe way.
 
 #### Reflection Subscriber-2
