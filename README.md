@@ -90,3 +90,9 @@ This is the place for you to write reflections:
 2. Rust doesn’t allow direct mutation of static variables like Java because it prioritizes safety, especially with concurrency. Allowing mutable globals freely could cause data unexpected conflicts between threads. That’s why Rust forces us to use things like lazy_static so any shared data is handled in a controlled and safe way.
 
 #### Reflection Subscriber-2
+1. I learned that it handles shared configuration and utilities. It uses the lazy_static! to initialize things like HTTP client and app config once, and AppConfig reads environment variables so each Receiver instance can run with different settings. 
+
+2. From my understanding, the observer pattern makes it easy to add more subscriber because the Observer pattern makes it easy to add more subscribers because each Receiver can independently subscribe without changing the Main app logic. When I tested with multiple Receiver instances, each one could receive notifications separately based on what they subscribed to. However, if we spawn more than one instance of the Main app, it might be more complex since we would need a way to coordinate or share subscriber data between them.
+
+3. I did not create my own tests or enhance the Postman documentation. However, I think having proper tests and clearer documentation would be useful, because it helps ensure the system works as expected and makes it easier for others to understand and use the API.
+
